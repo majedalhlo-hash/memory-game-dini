@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>لعبة المطابقة الذكية الدينية</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f0f8ff; text-align: center; }
+  h2 { margin-top: 20px; color: #2c3e50; }
+  .grid { display: grid; grid-template-columns: repeat(4, 120px); gap: 15px; justify-content: center; margin-top: 20px; }
+  .card { width: 120px; height: 120px; background: #3498db; color: white; 
+          display: flex; justify-content: center; align-items: center; font-size: 18px;
+          cursor: pointer; border-radius: 10px; user-select: none; }
+</style>
+</head>
+<body>
+<h2>لعبة المطابقة الذكية الدينية</h2>
+<div class="grid" id="game"></div>
+
+<script>
+const cards = [
+  "الله أكبر","الله أكبر",
+  "الحمد لله","الحمد لله",
+  "سبحان الله","سبحان الله",
+  "لا إله إلا الله","لا إله إلا الله",
+  "الرحمن","الرحمن",
+  "الرحيم","الرحيم",
+  "صدق الله","صدق الله",
+  "تبسّمك صدقة","تبسّمك صدقة",
+  "لا حول ولا قوة إلا بالله","لا حول ولا قوة إلا بالله",
+  "بسم الله","بسم الله",
+  "إن شاء الله","إن شاء الله",
+  "الحمد لله على كل حال","الحمد لله على كل حال"
+];
+
+let gameGrid = cards.sort(() => 0.5 - Math.random());
+let firstCard = "", secondCard = "";
+let lock = false;
+
+const game = document.getElementById("game");
+
+gameGrid.forEach(text => {
+  const card = document.createElement("div");
+  card.classList.add("card");
+  card.dataset.text = text;
+  card.innerHTML = "?";
+  card.addEventListener("click", flipCard);
+  game.appendChild(card);
+});
+
+function flipCard() {
+  if (lock || this.innerHTML !== "?") return;
+  this.innerHTML = this.dataset.text;
+
+  if (firstCard === "") {
+    firstCard = this;
+  } else {
+    secondCard = this;
+    lock = true;
+    if (firstCard.dataset.text === secondCard.dataset.text) {
+      firstCard.style.background = "#2ecc71";
+      secondCard.style.background = "#2ecc71";
+      firstCard = secondCard = "";
+      lock = false;
+    } else {
+      setTimeout(() => {
+        firstCard.innerHTML = "?";
+        secondCard.innerHTML = "?";
+        firstCard = secondCard = "";
+        lock = false;
+      }, 1000);
+    }
+  }
+}
+</script>
+</body>
+</html>
